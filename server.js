@@ -1,18 +1,20 @@
-const express = require("express");
 const authorRoutes = require("./routes/authorRoutes");
 const bookRoutes = require("./routes/bookRoutes");
 const libraryAttendantRoutes = require("./routes/libraryAttendantRoutes");
 const studentRoutes = require("./routes/studentRoutes");
 const connectDB = require("./config/database");
 
-const app = express();
-app.use(express.json());
+const express = require("express");
 
-app.use("/api", authorRoutes);
-app.use("/api", bookRoutes);
-app.use("/api", libraryAttendantRoutes);
-app.use("/api", studentRoutes);
+const server = express();
+server.use(express.json());
+connectDB();
 
-app.listen(process.env.PORT, () => {
+server.use("/api", authorRoutes);
+server.use("/api", bookRoutes);
+server.use("/api", libraryAttendantRoutes);
+server.use("/api", studentRoutes);
+
+server.listen(process.env.PORT, () => {
   console.log(`the port currently running is ${process.env.PORT}.`);
 });
