@@ -22,5 +22,27 @@ exports.createAuthor = async (req, res) => {
 };
 
 exports.getAuthors = async (req, res) => {
-  authorService.fetchAuthors(req, res);
+  try {
+    const authors = await authorService.fetchAuthors();
+    console.log(authors);
+
+    console.log("fetching all of the authors in the database");
+
+    let authorsLength = authors.length;
+    if (authorsLength > 0) {
+      return res.status(200).json({
+        sucess: true,
+        message: "all of the authors in the database",
+        data: authors,
+      });
+    }
+
+    return res.status(400).json({
+      success: false,
+      message: "there is no author in the database",
+      data: authors,
+    });
+  } catch (err) {
+    console.error(err.message);
+  }
 };

@@ -15,25 +15,11 @@ exports.addAuthor = async (req) => {
 };
 
 //TODO remove the req arguments. You do not use them in fetching all.
-exports.fetchAuthors = async (req, res) => {
-  try {
-    console.log("fetching all of the authors in the database");
-    const authors = await author.find();
-    let authorsLength = authors.length;
-    if (authorsLength > 0) {
-      return res.status(200).json({
-        sucess: true,
-        message: "all of the authors in the database",
-        data: authors,
-      });
-    }
-    return res.status(400).json({
-      success: false,
-      message: "there is no author in the database",
-      data: authors,
-    });
-  } catch (err) {
-    console.error(err.message);
-  }
+exports.fetchAuthors = async () => {
+  console.log("does this get called");
+  const authors = await author.find();
+  return authors;
 };
+
 //how do i commit without testing???
+//The answer: Yaak.
