@@ -10,17 +10,8 @@ app.use(express.json());
 //TODO DELETE /authors/:id → Delete author
 
 //TODO try using return with your code. I haven't actually used the return keyword. diabolical.
-exports.addAuthor = async (req, res) => {
-  try {
-    await author.create(req.body);
-    console.log("An author has been added to the database");
-    res.status(201).json({
-      message: "the following author has been created successfully",
-      data: req.body,
-    });
-  } catch (err) {
-    console.error(err.message);
-  }
+exports.addAuthor = async (req) => {
+  return await author.create(req.body);
 };
 
 //TODO remove the req arguments. You do not use them in fetching all.
@@ -36,13 +27,11 @@ exports.fetchAuthors = async (req, res) => {
         data: authors,
       });
     }
-    return res
-      .status(400)
-      .json({
-        success: false,
-        message: "there is no author in the database",
-        data: authors,
-      });
+    return res.status(400).json({
+      success: false,
+      message: "there is no author in the database",
+      data: authors,
+    });
   } catch (err) {
     console.error(err.message);
   }
