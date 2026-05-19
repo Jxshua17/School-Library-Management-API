@@ -46,3 +46,23 @@ exports.getAuthors = async (req, res) => {
     console.error(err.message);
   }
 };
+
+exports.getAuthorById = async (req, res) => {
+  try {
+    const author = await authorService.fetchAuthorsById(req);
+    if (author) {
+      return res.status(200).json({
+        success: true,
+        message: "author successfully fetched",
+        data: author,
+      });
+    }
+    return res.status(400).json({
+      success: false,
+      message: "there is no author with such id",
+      data: author,
+    });
+  } catch (err) {
+    console.log(err.messaage);
+  }
+};

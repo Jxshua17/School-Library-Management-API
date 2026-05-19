@@ -23,3 +23,8 @@ exports.fetchAuthors = async () => {
 
 //how do i commit without testing???
 //The answer: Yaak.
+//
+exports.fetchAuthorsById = async (req) => {
+  const authxr = author.findById(req.params.id);
+  return authxr;
+};
