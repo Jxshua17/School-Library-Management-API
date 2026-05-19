@@ -5,13 +5,14 @@
 //TODO  DELETE /books/:id → Delete book
 
 const express = require("express");
-const router = express.Router();
+const router1 = express.Router();
 const bookController = require("../controllers/bookController");
 
-router.post("/books", bookController.createBook);
-router.get("/books/", bookController.getBooks);
-router.get("/books/:id", bookController.getBookById);
-router.put("/books/:id", bookController.updateBook);
-router.delete("/books/:id", bookController.deleteBook);
+//router.post("/books", bookController.createBook);
+//router.get("/books/", bookController.getBooks);
+//router.get("/books/:id", bookController.getBookById);
+//router.put("/books/:id", bookController.updateBook);
+//router.delete("/books/:id", bookController.deleteBook);
 
-exports.module = router;
+//TODO module and exports in javascript. exports.function()??
+module.exports = router1;

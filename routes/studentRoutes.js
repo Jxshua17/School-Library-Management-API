@@ -3,11 +3,11 @@
 //TODO GET /students/:id → Get one student
 //
 const express = require("express");
-const router = express.Router();
+const router3 = express.Router();
 const studentController = require("../controllers/studentController");
 
-router.post("/students", studentController.createStudent);
-router.get("/students", studentController.getStudents);
-router.get("/students/:id", studentController.getStudentById);
+//router.post("/students", studentController.createStudent);
+//router.get("/students", studentController.getStudents);
+//router.get("/students/:id", studentController.getStudentById);
 
-exports.module = router;
+module.exports = router3;
