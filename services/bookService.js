@@ -14,3 +14,9 @@ exports.fetchBooks = async () => {
   const books = await book.find();
   return books;
 };
+
+exports.fetchBookById = async (req) => {
+  let id = req.params.id;
+  const boxok = await book.findById(id);
+  return boxok;
+};
