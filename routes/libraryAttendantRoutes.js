@@ -6,6 +6,6 @@ const router2 = express.Router();
 const libraryAttendantController = require("../controllers/libraryAttendantController");
 
 router2.post("/attendants", libraryAttendantController.createAttendant);
-//router.get("/attendants", libraryAttendantController.getAttendants);
+router2.get("/attendants", libraryAttendantController.getAttendants);
 
 module.exports = router2;
