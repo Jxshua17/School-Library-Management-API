@@ -1,6 +1,7 @@
 const bookService = require("../services/bookService");
 
 //TODO the ability to create a new author in the the author collection when creating a new book if it is not available.
+//this is a simple assignment. Just do as instructed. No need to be clever. You can do that in a different branch and then maybe merg when you are through with TS Academy.
 exports.createBook = async (req, res) => {
   try {
     const { title, isbn, authors } = req.body;
@@ -10,13 +11,33 @@ exports.createBook = async (req, res) => {
         .send("the title, author(s) and isbn of this book ar required.");
     }
     bookService.addBook(req);
-    console.log("An author has been added to the database");
+    console.log("A book has been added to the database");
     return res.status(201).json({
       success: true,
-      message: "the following author has been created successfully",
+      message: "the following book has been created successfully",
       data: req.body,
     });
   } catch (err) {
     console.error(err.message);
+  }
+};
+
+exports.getBooks = async (req, res) => {
+  try {
+    const books = await bookService.fetchBooks();
+    if (books) {
+      return res.status(200).json({
+        success: true,
+        message: "These are the books currently in the databbase",
+        data: books,
+      });
+    }
+    return res.status(400).json({
+      success: false,
+      message: "There are no books in the database",
+      data: books,
+    });
+  } catch (err) {
+    console.log(err.message);
   }
 };

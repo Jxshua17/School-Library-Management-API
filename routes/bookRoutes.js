@@ -9,7 +9,7 @@ const router1 = express.Router();
 const bookController = require("../controllers/bookController");
 
 router1.post("/books", bookController.createBook);
-//router.get("/books/", bookController.getBooks);
+router1.get("/books", bookController.getBooks);
 //router.get("/books/:id", bookController.getBookById);
 //router.put("/books/:id", bookController.updateBook);
 //router.delete("/books/:id", bookController.deleteBook);

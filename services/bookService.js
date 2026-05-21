@@ -6,6 +6,11 @@
 
 const book = require("../models/book");
 
-exports.addBook = async (req, res) => {
-  return await book.create();
+exports.addBook = async (req) => {
+  return await book.create(req.body);
+};
+
+exports.fetchBooks = async () => {
+  const books = await book.find();
+  return books;
 };
