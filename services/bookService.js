@@ -4,6 +4,7 @@
 //TODO PUT /books/:id → Update book
 //TODO  DELETE /books/:id → Delete book
 
+const { findByIdAndUpdate } = require("../models/author");
 const book = require("../models/book");
 
 exports.addBook = async (req) => {
@@ -19,4 +20,10 @@ exports.fetchBookById = async (req) => {
   let id = req.params.id;
   const boxok = await book.findById(id);
   return boxok;
+};
+
+exports.updatingBook = async (req) => {
+  let id = req.params.id;
+  const bxxk = await book.findByIdAndUpdate(id, req.body);
+  return bxxk;
 };
