@@ -1,10 +1,10 @@
 const mongoose = require("mongoose");
 
-const libraryAttendantSchema = mongoose.Schema.Types(
+const libraryAttendantSchema = mongoose.Schema(
   {
     name: { type: String, required: true },
     staffId: { type: String, unique: true },
-    createdAt: { type: String, default: true },
+    createdAt: { type: String, default: null },
   },
   { timestamps: true },
 );
