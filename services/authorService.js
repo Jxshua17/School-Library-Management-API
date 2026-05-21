@@ -25,6 +25,13 @@ exports.fetchAuthors = async () => {
 //The answer: Yaak.
 //
 exports.fetchAuthorsById = async (req) => {
-  const authxr = author.findById(req.params.id);
+  const authxr = await author.findById(req.params.id);
+  return authxr;
+};
+
+exports.updatingAuthor = async (req) => {
+  let id = req.params.id;
+  const authxr = await author.findByIdAndUpdate(id, req.body);
+  console.log(authxr);
   return authxr;
 };

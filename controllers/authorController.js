@@ -66,3 +66,24 @@ exports.getAuthorById = async (req, res) => {
     console.log(err.messaage);
   }
 };
+
+exports.updateAuthor = async (req, res) => {
+  try {
+    const author = await authorService.updatingAuthor(req);
+    if (author) {
+      return res.status(200).json({
+        success: true,
+        message: "the author's information has been updated",
+        data: req.body,
+      });
+    }
+    return res.status(400).json({
+      false: true,
+      message:
+        "the author with this id wasn't found so the information couldn't be updated.",
+      data: req.body,
+    });
+  } catch (err) {
+    console.error(err.messaage);
+  }
+};
