@@ -72,11 +72,32 @@ exports.updateBook = async (req, res) => {
         data: book,
       });
     }
+    return res.status(400).json({
+      success: false,
+      message: "Book can't be updated because book wasn't found.",
+    });
+  } catch (err) {
+    console.error(err.message);
+  }
+};
+
+exports.deleteBook = async (req, res) => {
+  try {
+    const book = await bookService.deletingBook(req);
+    if (book) {
+      return res
+        .status(200)
+        .json({
+          success: true,
+          message: "this book has been deleted",
+          data: book,
+        });
+    }
     return res
       .status(400)
       .json({
         success: false,
-        message: "Book can't be updated because book wasn't found.",
+        message: "this book wasn't deleted because it wasn't found.",
       });
   } catch (err) {
     console.error(err.message);

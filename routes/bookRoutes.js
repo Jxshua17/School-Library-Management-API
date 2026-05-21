@@ -12,7 +12,7 @@ router1.post("/books", bookController.createBook);
 router1.get("/books", bookController.getBooks);
 router1.get("/books/:id", bookController.getBookById);
 router1.put("/books/:id", bookController.updateBook);
-//router.delete("/books/:id", bookController.deleteBook);
+router1.delete("/books/:id", bookController.deleteBook);
 
 //TODO module and exports in javascript. exports.function()??
 module.exports = router1;

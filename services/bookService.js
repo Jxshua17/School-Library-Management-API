@@ -27,3 +27,9 @@ exports.updatingBook = async (req) => {
   const bxxk = await book.findByIdAndUpdate(id, req.body);
   return bxxk;
 };
+
+exports.deletingBook = async (req) => {
+  let id = req.params.id;
+  const bxxk = await book.findByIdAndDelete(id);
+  return bxxk;
+};
