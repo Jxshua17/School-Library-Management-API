@@ -35,3 +35,8 @@ exports.updatingAuthor = async (req) => {
   console.log(authxr);
   return authxr;
 };
+
+exports.deletingAuthor = async (req) => {
+  let id = req.params.id;
+  return await author.findByIdAndDelete(id);
+};

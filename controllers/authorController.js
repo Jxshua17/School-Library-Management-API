@@ -78,12 +78,32 @@ exports.updateAuthor = async (req, res) => {
       });
     }
     return res.status(400).json({
-      false: true,
+      success: true,
       message:
         "the author with this id wasn't found so the information couldn't be updated.",
       data: req.body,
     });
   } catch (err) {
     console.error(err.messaage);
+  }
+};
+
+exports.deleteAuthor = async (req, res) => {
+  try {
+    const author = await authorService.deletingAuthor(req);
+    if (author) {
+      return res.status(200).json({
+        success: true,
+        message: "this author has been deleted from the database.",
+      });
+    }
+    return res
+      .status(400)
+      .json({
+        success: false,
+        message: "the author with this id wasn't found in the database.",
+      });
+  } catch (err) {
+    console.log(err.message);
   }
 };
