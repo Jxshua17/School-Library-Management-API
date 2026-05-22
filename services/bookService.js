@@ -45,3 +45,14 @@ exports.updateBookDetails = async (req) => {
   });
   return bxxk;
 };
+
+exports.updateReturnedBookDetails = async (req) => {
+  let id = req.params.id;
+  const bxxk = await book.findByIdAndUpdate(id, {
+    status: "IN",
+    borrowedBy: null,
+    issuedBy: null,
+    returnDate: null,
+  });
+  return bxxk;
+};

@@ -17,5 +17,8 @@ router1.delete("/books/:id", bookController.deleteBook);
 //POST /books/:id/borrow -> borrow book endpoint.
 router1.post("/books/:id/borrow", bookController.borrowBook);
 
+//POST /books/:id/return -> return book endpoint.
+router1.post("/books/:id/return", bookController.returnBook);
+
 //TODO module and exports in javascript. exports.function()??
 module.exports = router1;

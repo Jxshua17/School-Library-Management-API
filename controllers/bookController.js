@@ -155,3 +155,35 @@ exports.borrowBook = async (req, res) => {
     console.error(err.message);
   }
 };
+
+exports.returnBook = async (req, res) => {
+  try {
+    const book = await bookService.fetchBookById(req);
+    if (!book) {
+      return res
+        .status(400)
+        .send("this is not a registered book in this library.");
+    }
+
+    let bookStatus = book.status;
+    if (bookStatus == "IN") {
+      return res.status(400).json({
+        success: false,
+        message: "Error: You can't return a book that wasn't borrowed.",
+        data: book,
+      });
+    }
+
+    const returned = await bookService.updateReturnedBookDetails(req);
+    if (returned) {
+      return res
+        .status(200)
+        .json({
+          success: true,
+          message: "This book has been returned and its details updated",
+        });
+    }
+  } catch (err) {
+    console.error(err.message);
+  }
+};
