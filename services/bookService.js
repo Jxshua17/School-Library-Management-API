@@ -33,3 +33,15 @@ exports.deletingBook = async (req) => {
   const bxxk = await book.findByIdAndDelete(id);
   return bxxk;
 };
+
+exports.updateBookDetails = async (req) => {
+  let id = req.params.id;
+  const { studentId, attendantId, returnDate } = req.body;
+  const bxxk = await book.findByIdAndUpdate(id, {
+    status: "OUT",
+    borrowedBy: studentId,
+    issuedBy: attendantId,
+    returnDate: returnDate,
+  });
+  return bxxk;
+};
