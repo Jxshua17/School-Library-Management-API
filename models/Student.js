@@ -1,10 +1,11 @@
 const mongoose = require("mongoose");
 
-const studentSchema = mongoose.Schema.Types(
+//TODO make studentId required.
+const studentSchema = mongoose.Schema(
   {
     name: { type: String, required: true },
     email: { type: String, unique: true },
-    studentId: { type: String, unique: true },
+    studentId: { type: String, required: true, unique: true },
     createdAt: { type: Date, default: null },
   },
   { timestamps: true },

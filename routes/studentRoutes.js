@@ -6,7 +6,7 @@ const express = require("express");
 const router3 = express.Router();
 const studentController = require("../controllers/studentController");
 
-//router.post("/students", studentController.createStudent);
+router3.post("/students", studentController.createStudent);
 //router.get("/students", studentController.getStudents);
 //router.get("/students/:id", studentController.getStudentById);
 
