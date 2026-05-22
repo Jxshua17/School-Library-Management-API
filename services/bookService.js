@@ -18,7 +18,11 @@ exports.fetchBooks = async () => {
 
 exports.fetchBookById = async (req) => {
   let id = req.params.id;
-  const boxok = await book.findById(id);
+  const boxok = await book
+    .findById(id)
+    .populate("authors")
+    .populate("borrowedBy")
+    .populate("issuedBy");
   return boxok;
 };
 

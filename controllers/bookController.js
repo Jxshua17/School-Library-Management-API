@@ -47,16 +47,24 @@ exports.getBooks = async (req, res) => {
 exports.getBookById = async (req, res) => {
   try {
     const book = await bookService.fetchBookById(req);
-    if (book) {
-      return res.status(200).json({
-        success: true,
-        message: "The book with the id you presented is;",
+    if (!book) {
+      return res.status(400).json({
+        success: false,
+        message: "there is no book with this id in the database",
         data: book,
       });
     }
-    return res.status(400).json({
-      success: false,
-      message: "there is no book with this id in the database",
+
+    if (book.status == "OUT") {
+      return res.status(400).json({
+        success: false,
+        message: "This book has been borrowed",
+        data: book,
+      });
+    }
+    return res.status(200).json({
+      success: true,
+      message: "The book with the id you presented is;",
       data: book,
     });
   } catch (err) {
@@ -176,12 +184,10 @@ exports.returnBook = async (req, res) => {
 
     const returned = await bookService.updateReturnedBookDetails(req);
     if (returned) {
-      return res
-        .status(200)
-        .json({
-          success: true,
-          message: "This book has been returned and its details updated",
-        });
+      return res.status(200).json({
+        success: true,
+        message: "This book has been returned and its details updated",
+      });
     }
   } catch (err) {
     console.error(err.message);
