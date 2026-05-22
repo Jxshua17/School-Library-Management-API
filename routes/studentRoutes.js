@@ -7,7 +7,7 @@ const router3 = express.Router();
 const studentController = require("../controllers/studentController");
 
 router3.post("/students", studentController.createStudent);
-//router.get("/students", studentController.getStudents);
+router3.get("/students", studentController.getStudents);
 //router.get("/students/:id", studentController.getStudentById);
 
 module.exports = router3;
