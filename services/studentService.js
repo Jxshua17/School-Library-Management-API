@@ -8,3 +8,9 @@ exports.fetchStudents = async () => {
   const students = await student.find();
   return students;
 };
+
+exports.fetchStudentById = async (req) => {
+  let id = req.params.id;
+  const stxdent = await student.findById(id);
+  return stxdent;
+};

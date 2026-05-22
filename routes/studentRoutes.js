@@ -8,6 +8,6 @@ const studentController = require("../controllers/studentController");
 
 router3.post("/students", studentController.createStudent);
 router3.get("/students", studentController.getStudents);
-//router.get("/students/:id", studentController.getStudentById);
+router3.get("/students/:id", studentController.getStudentById);
 
 module.exports = router3;
